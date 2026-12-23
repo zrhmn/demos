@@ -40,7 +40,17 @@
                 "charliermarsh.ruff",
                 "ms-python.mypy-type-checker",
                 "sqlfluff.vscode-sqlfluff",
-            ]
-        }
-    }
+            ],
+            "settings": {
+                "typescript.tsserver.maxMemory": 1536,
+                "python.analysis.diagnosticMode": "openFilesOnly",
+                "python.analysis.indexing": false,
+                "files.watcherExclude": {
+                    "**/node_modules/**": true,
+                    "**/.git/objects/**": true,
+                    "**/.venv/**": true,
+                },
+            },
+        },
+    },
 }
