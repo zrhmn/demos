@@ -78,6 +78,17 @@ services:
     ports:
       - "4566:4566"
 
+  oidc:
+    image: quay.io/keycloak/keycloak:26.1
+    command: start-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin # pragma: allowlist secret
+      KC_HOSTNAME: http://localhost:8080
+      KC_HOSTNAME_STRICT: "false"
+    ports:
+      - "127.0.0.1:8080:8080"
+
 volumes:
   postgres-data:
   localstack-data:

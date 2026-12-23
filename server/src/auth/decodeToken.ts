@@ -3,9 +3,11 @@ import jwt, { JwtHeader, JwtPayload, VerifyOptions } from "jsonwebtoken";
 import { GraphQLError } from "graphql";
 
 const JWKS_URI =
+  process.env.COGNITO_JWKS_URI ??
   "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_FCc2lmZDJ/.well-known/jwks.json";
-const JWKS_ISSUER = "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_FCc2lmZDJ";
-const JWKS_AUDIENCE = "5p61qososiui75cmclcift45oi";
+const JWKS_ISSUER =
+  process.env.COGNITO_ISSUER ?? "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_FCc2lmZDJ";
+const JWKS_AUDIENCE = process.env.COGNITO_AUDIENCE ?? "5p61qososiui75cmclcift45oi";
 const JWKS_REQUESTS_PER_MINUTE = 10;
 const CACHE_MAX_AGE = 60 * 60 * 1000; // 10 minutes
 const CACHE_MAX_ENTRIES = 10;
